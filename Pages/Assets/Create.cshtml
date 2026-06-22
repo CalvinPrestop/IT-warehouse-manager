@@ -1,0 +1,120 @@
+﻿@page "/Assets/Create"
+@model IT_Warehouse_stock.Pages.Assets.CreateModel
+
+<div class="page-header">
+    <div>
+        <h1>Add Asset</h1>
+        <p class="page-subtitle">
+            Add new warehouse stock.
+        </p>
+    </div>
+</div>
+
+<div class="form-card">
+
+    <form method="post">
+
+        <!-- ============================= -->
+        <!-- Asset Tag -->
+        <!-- ============================= -->
+        <div class="form-group">
+            <label>Asset Tag</label>
+            <input asp-for="Asset.AssetTag" class="form-control" />
+        </div>
+
+        <!-- ============================= -->
+        <!-- Serial Number -->
+        <!-- ============================= -->
+        <div class="form-group">
+            <label>Serial Number</label>
+            <input asp-for="Asset.SerialNumber" class="form-control" />
+        </div>
+
+        <!-- ============================= -->
+        <!-- Brand -->
+        <!-- ============================= -->
+        <div class="form-group">
+            <label>Brand</label>
+            <input asp-for="Asset.Brand" class="form-control" />
+        </div>
+
+        <!-- ============================= -->
+        <!-- Model -->
+        <!-- ============================= -->
+        <div class="form-group">
+            <label>Model</label>
+            <input asp-for="Asset.Model" class="form-control" />
+        </div>
+
+        <!-- ============================= -->
+        <!-- Category -->
+        <!-- ============================= -->
+        <div class="form-group">
+            <label>Category</label>
+
+            <select asp-for="Asset.CategoryId" class="form-control">
+
+                <option value="">Select Category</option>
+
+                @foreach (var category in Model.Categories)
+                {
+                    <option value="@category.Id">
+                        @category.Name
+                    </option>
+                }
+
+            </select>
+        </div>
+
+        <!-- ============================= -->
+        <!-- Location -->
+        <!-- ============================= -->
+        <div class="form-group">
+            <label>Location</label>
+
+            <select asp-for="Asset.LocationId" class="form-control">
+
+                <option value="">Select Location</option>
+
+                @foreach (var location in Model.Locations)
+                {
+                    <option value="@location.Id">
+                        @location.Name
+                    </option>
+                }
+
+            </select>
+        </div>
+
+        <!-- ============================= -->
+        <!-- Status -->
+        <!-- ============================= -->
+        <div class="form-group">
+            <label>Status</label>
+
+            <select asp-for="Asset.Status" class="form-control">
+                <option>In Stock</option>
+                <option>Assigned</option>
+                <option>Repair</option>
+                <option>Scrapped</option>
+            </select>
+        </div>
+
+        <!-- ============================= -->
+        <!-- Notes -->
+        <!-- ============================= -->
+        <div class="form-group">
+            <label>Notes</label>
+
+            <textarea asp-for="Asset.Notes"
+                      rows="4"
+                      class="form-control"></textarea>
+        </div>
+
+        <button type="submit" class="btn-action">
+            Save Asset
+        </button>
+
+    </form>
+
+</div>

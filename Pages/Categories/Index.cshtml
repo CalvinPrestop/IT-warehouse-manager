@@ -1,0 +1,59 @@
+﻿@page "/Categories"
+@model IT_Warehouse_stock.Pages.Categories.IndexModel
+
+<div class="container">
+
+    <!-- =======================================
+         ✅ Page Header
+         ======================================= -->
+    <div class="page-header">
+        <div>
+            <h1>Categories</h1>
+            <p class="page-subtitle">Manage stock types like PCs, scanners, printers and kiosks.</p>
+        </div>
+
+        <a href="/Categories/Create" class="btn-action">
+            + Add Category
+        </a>
+    </div>
+
+    <!-- =======================================
+         ✅ Categories Table
+         ======================================= -->
+    <div class="table-card">
+
+        <div class="table-header">
+            Category List
+        </div>
+
+        <table class="warehouse-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @if (Model.Categories.Any())
+                {
+                    @foreach (var category in Model.Categories)
+                    {
+                        <tr>
+                            <td>@category.Name</td>
+                            <td>@(string.IsNullOrWhiteSpace(category.Description) ? "-" : category.Description)</td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="2">No categories have been added yet.</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+
+    </div>
+
+</div>

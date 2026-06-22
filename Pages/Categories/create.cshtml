@@ -1,0 +1,42 @@
+﻿@page "/Categories/Create"
+@model IT_Warehouse_stock.Pages.Categories.CreateModel
+
+<div class="container">
+
+    <div class="page-header">
+        <div>
+            <h1>Add Category</h1>
+            <p class="page-subtitle">Create a new stock type.</p>
+        </div>
+    </div>
+
+    <div class="form-card">
+        <form method="post">
+
+            <!-- ✅ Category name -->
+            <div class="form-group">
+                <label>Category Name</label>
+                <input asp-for="Category.Name" class="form-control" />
+            </div>
+
+            <!-- ✅ Optional description -->
+            <div class="form-group">
+                <label>Description</label>
+                <textarea asp-for="Category.Description"
+                          rows="4"
+                          class="form-control"></textarea>
+            </div>
+
+            <!-- ✅ Save button -->
+            <button type="submit" class="btn-action">
+                Save Category
+            </button>
+
+            <a href="/Categories" class="btn-secondary">
+                Cancel
+            </a>
+
+        </form>
+    </div>
+
+</div>

@@ -1,0 +1,77 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- =======================================
+         ✅ Browser Settings
+         ======================================= -->
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- =======================================
+         ✅ Page Title
+         ======================================= -->
+    <title>@ViewData["Title"] - IT Warehouse Stock</title>
+
+    <!-- =======================================
+         ✅ Main CSS File
+         ======================================= -->
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+
+    <!-- =======================================
+         ✅ Top Navigation Bar
+         ======================================= -->
+    <header class="app-header">
+        <div class="app-header-inner">
+
+            <!-- =======================================
+                 ✅ Application Logo / Name
+                 ======================================= -->
+            <a class="app-logo" href="/Dashboard">
+                IT Warehouse Stock
+            </a>
+
+            <!-- =======================================
+                 ✅ Main Navigation Menu
+                 ======================================= -->
+            <nav class="app-nav">
+
+                <a href="/Dashboard">
+                    Dashboard
+                </a>
+
+                <a href="/Assets">
+                    Assets
+                </a>
+
+                <a href="/Categories">
+                    Categories
+                </a>
+
+                <a href="/Locations">
+                    Locations
+                </a>
+
+                <a href="/Reports">
+                    Reports
+                </a>
+
+            </nav>
+        </div>
+    </header>
+
+    <!-- =======================================
+         ✅ Main Page Content
+         ======================================= -->
+    <main class="app-main">
+        @RenderBody()
+    </main>
+
+    <!-- =======================================
+         ✅ Optional Page Scripts
+         ======================================= -->
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+</html>

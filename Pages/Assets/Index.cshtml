@@ -1,0 +1,82 @@
+﻿@page "/Assets"
+@model IT_Warehouse_stock.Pages.Assets.IndexModel
+
+<div class="container">
+
+    <!-- =======================================
+         ✅ Page Header
+         ======================================= -->
+    <div class="page-header">
+        <div>
+            <h1>Assets</h1>
+            <p class="page-subtitle">Manage PCs, scanners, printers, kiosks and other warehouse stock.</p>
+        </div>
+
+        <a href="/Assets/Create" class="btn-action">
+            + Add Asset
+        </a>
+    </div>
+
+    <!-- =======================================
+         ✅ Assets Table
+         ======================================= -->
+    <div class="table-card">
+
+        <div class="table-header">
+            Asset Stock List
+        </div>
+
+        <table class="warehouse-table">
+            <thead>
+                <tr>
+                    <th>Asset Tag</th>
+                    <th>Serial Number</th>
+                    <th>Brand</th>
+                    <th>Model</th>
+                    <th>Status</th>
+                    <th>Job Number</th>
+                    <th>Assigned To</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @if (Model.Assets.Any())
+                {
+                    @foreach (var asset in Model.Assets)
+                    {
+                        <tr>
+                            <td>@asset.AssetTag</td>
+                            <td>@asset.SerialNumber</td>
+                            <td>@asset.Brand</td>
+                            <td>@asset.Model</td>
+
+                            <td>
+                                <span class="status-badge">
+                                    @asset.Status
+                                </span>
+                            </td>
+
+                            <td>
+                                @(string.IsNullOrWhiteSpace(asset.JobNumber) ? "-" : asset.JobNumber)
+                            </td>
+
+                            <td>
+                                @(string.IsNullOrWhiteSpace(asset.AssignedTo) ? "-" : asset.AssignedTo)
+                            </td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="7">
+                            No assets have been added yet.
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+
+    </div>
+
+</div>
